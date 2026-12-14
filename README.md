@@ -1,5 +1,23 @@
 # chroot-webdesk
 
+> ## ⚠️ Use this tool in a chroot ONLY
+>
+> **You have been warned:** if you run it in `proot-distro`, it **will be laggy**, because
+> proot intercepts system calls and cannot give you your phone's full speed. Root is required.
+>
+> **GPU passthrough with VirGL is experimental.**
+>
+> Recommended: [sabamdarif/chroot-distro](https://github.com/sabamdarif/chroot-distro)
+
+With `chroot-distro` and an `ubuntu` container, start it like this:
+
+```
+R=$PREFIX/var/lib/chroot-distro/containers/ubuntu/rootfs bash start-webdesk.sh
+```
+
+The script leaves phone folders mounted inside the container. **Reboot before you remove or reset
+the container**, so the deletion cannot reach into them.
+
 LXQt desktop in an Ubuntu ARM64 chroot on rooted Android, opened in a browser (TigerVNC + noVNC),
 with VirGL GPU passthrough and a built-in mDNS responder for `chrootlinux.local`.
 
